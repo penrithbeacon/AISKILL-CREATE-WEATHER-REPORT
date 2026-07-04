@@ -3,7 +3,28 @@
   "title": "Weather Inputs",
   "description": "Fetches current conditions and forecasts for a given location",
   "type": "object",
-  "required": [],
+  "required": ["location"],
   "properties": {
+    "location": {
+      "type": "string",
+      "description": "Free-text place name to look up, e.g. 'Paris', 'Springfield, IL', 'Sydney, Australia'. Resolved to coordinates via the Open-Meteo geocoding API."
+    },
+    "period": {
+      "type": "string",
+      "enum": ["today", "tomorrow", "week", "fortnight"],
+      "default": "today",
+      "description": "Reporting period: today's conditions, tomorrow's forecast, a 7-day forecast, or a 14-day forecast."
+    },
+    "format": {
+      "type": "string",
+      "enum": ["text", "html", "pdf"],
+      "default": "text",
+      "description": "Output format: plain text posted in chat, a standalone .html file, or a standalone .pdf file."
+    },
+    "output_dir": {
+      "type": "string",
+      "default": "assets/output",
+      "description": "Directory to write generated .html/.pdf report files into. Ignored when format is 'text'. Files are named YYYYMMDD-HHMMSS_<location-slug>_<period>.<ext> so an alphabetical directory listing is also chronological."
+    }
   }
 }

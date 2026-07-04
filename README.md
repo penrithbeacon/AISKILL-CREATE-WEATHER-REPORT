@@ -14,9 +14,22 @@
 
 ## What This Skill Does
 
-[Replace this section with a detailed description of what the skill does, when to use it,
-and what problem it solves. Be specific — someone reading this README should understand
-whether this skill is what they need without having to open the .aiskill file.]
+Looks up the weather for a place name the user gives it, using the free
+[Open-Meteo](https://open-meteo.com/) API (no API key required), and
+reports it back in one of three ways the user chooses each time the
+skill runs:
+
+- **Plain text** posted directly in the chat.
+- A standalone **HTML** report file.
+- A standalone **PDF** report file.
+
+The user is always asked, on every run, for (1) the location and the
+reporting period — today (default), tomorrow, a 7-day forecast, or a
+14-day forecast — and (2) which of the three output formats to use. The
+HTML and PDF outputs for a given period are rendered from the exact same
+fixed Jinja2/CSS template, so the layout, fonts, colors, and A4 page
+margins are identical every time that report is generated. See
+`skill/SKILL.md` for the full procedure.
 
 ---
 
@@ -25,19 +38,26 @@ whether this skill is what they need without having to open the .aiskill file.]
 Before using this skill, ensure the following are available in the AI agent's environment:
 
 - Python 3.8 or later
-- [Add any pip packages, e.g. `pip install pyyaml weasyprint`]
-- [Add any system tools, e.g. `git`, `gh` CLI]
+- `pip install requests jinja2` (add `weasyprint` only if the `pdf`
+  format will be used)
+- Network access to `geocoding-api.open-meteo.com` and
+  `api.open-meteo.com`
+- **macOS:** WeasyPrint needs a non-SIP-protected Python interpreter
+  (e.g. a venv built from Homebrew's Python) plus Cairo and Pango
+  installed via Homebrew. See `skill/SKILL.md` → Prerequisites for why,
+  and the exact error this produces if skipped.
 
 ---
 
 ## Quick Start
 
-1. Download `WEATHER-1.0.0.aiskill` from the [Releases](https://github.com/PenrithBeacon/AISKILL-WEATHER/releases) page
-2. Give your AI agent the following prompt:
+This repository is local-only — there is no GitHub remote in active use,
+so there are no Releases to download from. Point your AI agent at the
+packaged `.aiskill` file directly once it's built (see Development
+Workflow below), or run the scripts directly:
 
-```
-Using the Skill Package at /path/to/WEATHER-1.0.0.aiskill,
-[describe what you want the skill to do, e.g. 'audit the contrast of /path/to/saved-page.html']
+```bash
+python3 skill/assets/scripts/weather_report.py --location "Paris" --period today --format text
 ```
 
 ---
@@ -52,11 +72,10 @@ WEATHER-1.0.0.aiskill  (ZIP archive)
 ├── CHANGELOG.md           # version history
 ├── checksums.yaml         # SHA-256 integrity hashes
 ├── assets/
-│   ├── scripts/           # execution scripts
-│   │   └── [script].py
-│   ├── templates/         # content templates (if any)
-│   └── tests/             # unit tests
-│       └── test_[script].py
+│   ├── scripts/           # fetch_weather.py, render_report.py, weather_report.py, weather_icons.py
+│   ├── templates/         # base.html.j2 + today/tomorrow/week/fortnight report templates
+│   ├── output/            # generated .html/.pdf reports land here (gitignored)
+│   └── tests/             # pytest suite
 └── inputs/
     └── schema.json        # input schema
 ```
@@ -65,36 +84,34 @@ WEATHER-1.0.0.aiskill  (ZIP archive)
 
 ## Development Workflow
 
-To modify and repackage this skill:
+This repo is local-only (no GitHub push/release). It has two branches:
+`working` for active development, and `main` reserved for completed
+releases.
 
 ```bash
-# 1. Clone the source
-git clone https://github.com/PenrithBeacon/AISKILL-WEATHER.git
-cd AISKILL-WEATHER
+# 1. Develop on the working branch
+git checkout working
 
 # 2. Edit skill files in skill/
-#    - skill/SKILL.md       — execution instructions
+#    - skill/SKILL.md        — execution instructions
 #    - skill/assets/scripts/ — the computation
+#    - skill/assets/templates/ — the HTML/PDF report templates
 #    - skill/assets/tests/   — unit tests
 
 # 3. Run tests (must pass before packaging)
-python3 -m pytest skill/assets/tests/ -v
+.venv/bin/python3 -m pytest skill/assets/tests/ -v
 
 # 4. Package
-python3 skill/assets/scripts/pack.py \
+.venv/bin/python3 skill/assets/scripts/pack.py \
   --skill-dir skill/ \
   --dist-dir dist/
 
 # 5. Bump version in skill/manifest.yaml, update skill/CHANGELOG.md
 
-# 6. Commit, tag, and release
-git add -A
-git commit -m "feat: WEATHER v[NEW-VERSION]"
-git push origin main
+# 6. Merge into main once ready for release
+git checkout main
+git merge working
 git tag v[NEW-VERSION]
-git push origin v[NEW-VERSION]
-gh release create v[NEW-VERSION] dist/WEATHER-[NEW-VERSION].aiskill \
-  --title "v[NEW-VERSION]" --notes "..."
 ```
 
 ---
@@ -113,5 +130,4 @@ MIT
 
 ## Contact
 
-**Anthony Harrison**
-For questions or contributions, open an issue on [GitHub](https://github.com/PenrithBeacon/AISKILL-WEATHER).
+**Anthony Harrison** — widgets@penrithbeacon.com

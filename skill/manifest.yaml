@@ -12,9 +12,18 @@ capabilities:
   - filesystem.read
   - filesystem.write
   - process.exec
+  - network.fetch
+permissions:
+  network.fetch:
+    allowed_hosts:
+      - geocoding-api.open-meteo.com
+      - api.open-meteo.com
+  filesystem.write:
+    allowed_paths:
+      - skill/assets/output/
 homepage: https://openaiskillpackage.com/
 repository: https://github.com/PenrithBeacon/AISKILL-WEATHER
-tags: [weather]
+tags: [weather, forecast, open-meteo]
 type: procedural
 changelog:
   - version: 1.0.0

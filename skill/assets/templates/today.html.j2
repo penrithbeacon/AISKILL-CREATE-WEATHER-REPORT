@@ -1,0 +1,51 @@
+{% extends "base.html.j2" %}
+{% block content %}
+
+<div class="card" style="display:flex; align-items:center; gap:6mm;">
+  <div class="icon" style="width:24mm;height:24mm;">{{ current.icon | icon_svg | safe }}</div>
+  <div style="flex:1;">
+    <div style="font-size:26pt; font-weight:700; line-height:1;">
+      {{ current.temperature }}{{ units.temperature }}
+    </div>
+    <div style="font-size:11pt; color:#5b6472; margin-top:1mm;">
+      {{ current.description }} &middot; Feels like {{ current.feels_like }}{{ units.temperature }}
+    </div>
+  </div>
+  <div style="text-align:right; font-size:9pt; color:#5b6472;">
+    Humidity {{ current.humidity }}%<br>
+    Wind {{ current.wind_speed }} {{ units.wind_speed }}<br>
+    Precipitation {{ current.precipitation }} {{ units.precipitation }}
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-box">
+    <div class="label">High / Low</div>
+    <div class="value"><span class="temp-max">{{ today.temp_max }}{{ units.temperature }}</span> / <span class="temp-min">{{ today.temp_min }}{{ units.temperature }}</span></div>
+  </div>
+  <div class="stat-box">
+    <div class="label">Chance of precipitation</div>
+    <div class="value">{{ today.precipitation_probability }}%</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">Max wind gust</div>
+    <div class="value">{{ today.wind_gusts_max }} {{ units.wind_speed }}</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">UV index</div>
+    <div class="value">{{ today.uv_index_max }}</div>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-box">
+    <div class="label">Sunrise</div>
+    <div class="value">{{ today.sunrise }}</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">Sunset</div>
+    <div class="value">{{ today.sunset }}</div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html.j2" %}
+{% block content %}
+{% set day = days[0] %}
+
+<div class="card" style="display:flex; align-items:center; gap:6mm;">
+  <div class="icon" style="width:24mm;height:24mm;">{{ day.icon | icon_svg | safe }}</div>
+  <div style="flex:1;">
+    <div style="font-size:13pt; font-weight:700;">{{ day.weekday }}, {{ day.day_short }}</div>
+    <div style="font-size:11pt; color:#5b6472; margin-top:1mm;">{{ day.description }}</div>
+  </div>
+  <div style="text-align:right;">
+    <span class="temp-max" style="font-size:20pt;">{{ day.temp_max }}{{ units.temperature }}</span>
+    <span class="temp-min" style="font-size:14pt;"> / {{ day.temp_min }}{{ units.temperature }}</span>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-box">
+    <div class="label">Feels like (high / low)</div>
+    <div class="value">{{ day.feels_like_max }}{{ units.temperature }} / {{ day.feels_like_min }}{{ units.temperature }}</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">Chance of precipitation</div>
+    <div class="value">{{ day.precipitation_probability }}%</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">Max wind gust</div>
+    <div class="value">{{ day.wind_gusts_max }} {{ units.wind_speed }}</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">UV index</div>
+    <div class="value">{{ day.uv_index_max }}</div>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-box">
+    <div class="label">Sunrise</div>
+    <div class="value">{{ day.sunrise }}</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">Sunset</div>
+    <div class="value">{{ day.sunset }}</div>
+  </div>
+</div>
+
+{% endblock %}

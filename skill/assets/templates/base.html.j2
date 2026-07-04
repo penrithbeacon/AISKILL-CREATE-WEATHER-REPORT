@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ location_label }} — {{ period_label }}</title>
+<style>
+  /* ============================================================
+     WEATHER skill — shared design system for all report templates.
+     Every value below is a fixed, explicit unit (mm/pt) so the
+     rendered layout is identical on every run and identical
+     between the on-screen .html file and the .pdf export.
+     ============================================================ */
+
+  @page {
+    size: A4;
+    margin: 20mm 18mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #f2f4f7;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1a1f2b;
+  }
+
+  /* .page supplies the same visual margin on screen that @page supplies
+     when printed/exported to PDF. The print media query removes the
+     duplicate margin so PDF output is not double-inset. */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 20mm 18mm;
+    background: #ffffff;
+  }
+
+  @media print {
+    html, body { background: #ffffff; }
+    .page {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 700; }
+
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1.5pt solid #1a1f2b;
+    padding-bottom: 4mm;
+    margin-bottom: 6mm;
+  }
+
+  .report-header .brand {
+    font-size: 8pt;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5b6472;
+    margin-bottom: 2mm;
+  }
+
+  .report-header h1 {
+    font-size: 20pt;
+    color: #1a1f2b;
+  }
+
+  .report-header .period-label {
+    font-size: 11pt;
+    color: #2563eb;
+    font-weight: 700;
+    margin-top: 1mm;
+  }
+
+  .report-header .meta {
+    text-align: right;
+    font-size: 8pt;
+    color: #5b6472;
+    line-height: 1.6;
+  }
+
+  .card {
+    border: 0.75pt solid #dde3ea;
+    border-radius: 2mm;
+    padding: 5mm;
+    background: #fafbfc;
+  }
+
+  .icon {
+    width: 16mm;
+    height: 16mm;
+    color: #2563eb;
+    flex-shrink: 0;
+  }
+  .icon svg { width: 100%; height: 100%; display: block; }
+
+  .icon-sm { width: 8mm; height: 8mm; color: #2563eb; }
+  .icon-sm svg { width: 100%; height: 100%; display: block; }
+
+  table.days {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.days thead { display: table-header-group; }
+  table.days tr { page-break-inside: avoid; }
+
+  table.days th, table.days td {
+    border-bottom: 0.5pt solid #dde3ea;
+    padding: 3mm 2mm;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 9pt;
+  }
+
+  table.days th {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5b6472;
+    border-bottom: 1pt solid #1a1f2b;
+  }
+
+  table.days.compact th, table.days.compact td { padding: 1.6mm 2mm; font-size: 8.5pt; }
+  table.days.compact .icon-sm { width: 6mm; height: 6mm; }
+
+  table.days td.col-day { width: 22mm; }
+  table.days td.col-icon { width: 12mm; }
+  table.days td.col-desc { width: auto; }
+  table.days td.col-temp { width: 20mm; text-align: right; white-space: nowrap; }
+  table.days td.col-precip { width: 20mm; text-align: right; white-space: nowrap; }
+  table.days td.col-wind { width: 20mm; text-align: right; white-space: nowrap; }
+
+  .temp-max { font-weight: 700; color: #1a1f2b; }
+  .temp-min { color: #5b6472; }
+
+  .report-footer {
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: 0.5pt solid #dde3ea;
+    font-size: 7.5pt;
+    color: #5b6472;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .stat-grid {
+    display: flex;
+    gap: 4mm;
+    margin-top: 5mm;
+  }
+  .stat-box {
+    flex: 1;
+    border: 0.5pt solid #dde3ea;
+    border-radius: 2mm;
+    padding: 3mm 4mm;
+  }
+  .stat-box .label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5b6472;
+    margin-bottom: 1mm;
+  }
+  .stat-box .value {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1a1f2b;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="report-header">
+    <div>
+      <div class="brand">Weather Report</div>
+      <h1>{{ location_label }}</h1>
+      <div class="period-label">{{ period_label }}</div>
+    </div>
+    <div class="meta">
+      Generated {{ generated_at_display }}<br>
+      Timezone: {{ timezone }}<br>
+      {{ lat_lon_display }}
+    </div>
+  </div>
+
+  {% block content %}{% endblock %}
+
+  <div class="report-footer">
+    <span>{{ attribution }}</span>
+    <span>Coordinates {{ lat_lon_display }}</span>
+  </div>
+</div>
+</body>
+</html>

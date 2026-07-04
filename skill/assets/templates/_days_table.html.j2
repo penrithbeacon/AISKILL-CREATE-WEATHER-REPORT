@@ -1,0 +1,27 @@
+{# Shared day-list table used by week.html.j2 and fortnight.html.j2 so both
+   report types render the identical row layout — only the number of rows
+   and the surrounding heading differ. #}
+<table class="days {{ table_class|default('') }}">
+  <thead>
+    <tr>
+      <th class="col-day">Day</th>
+      <th class="col-icon"></th>
+      <th class="col-desc">Conditions</th>
+      <th class="col-temp">High / Low</th>
+      <th class="col-precip">Precip.</th>
+      <th class="col-wind">Wind</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for day in days %}
+    <tr>
+      <td class="col-day">{{ day.weekday }}<br><span style="color:#5b6472; font-size:8pt;">{{ day.day_short }}</span></td>
+      <td class="col-icon"><div class="icon-sm">{{ day.icon | icon_svg | safe }}</div></td>
+      <td class="col-desc">{{ day.description }}</td>
+      <td class="col-temp"><span class="temp-max">{{ day.temp_max }}{{ units.temperature }}</span> / <span class="temp-min">{{ day.temp_min }}{{ units.temperature }}</span></td>
+      <td class="col-precip">{{ day.precipitation_probability }}%</td>
+      <td class="col-wind">{{ day.wind_speed_max }} {{ units.wind_speed }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
