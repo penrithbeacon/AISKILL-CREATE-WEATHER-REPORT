@@ -1,8 +1,8 @@
 algorithm: sha256
 files:
-  CHANGELOG.md: 8b5c54133a7f8eab8fc97e243d5afc41a7881375a69c9b5e7557e42af403208d
-  README.md: 97bab5d2fbfe6d8baa71003745204d5381e5402e6d0d16bc0800e6f79d280b7a
-  SKILL.md: b1ec77b8f4159e625bbc9de47e637dd15574ca142ce83c72fea4b0a20dc31a68
+  CHANGELOG.md: 0d7e778fdc1af1d12f68aa6523733473018bb6eaac8908cfcbea33c9a3d0151a
+  README.md: 79791fc9f17d73bcb29daf77e04128b113a263857a2b555a1fdcf1f42a122fc3
+  SKILL.md: c998f45b565777af94171df5875b59a954fd9cf9cf7e6f7c72a8cf2b5181dc8e
   assets/scripts/fetch_weather.py: 09797ec7a3ffc9ecc4dfa06ba5a46aab0c833cafca1ffac35bd78c6266d90070
   assets/scripts/render_report.py: ffb0c919d0e9a8b7ff01d07e7f60b0e6d70bd82f6dbec4d729e7729f7a8e2fe7
   assets/scripts/weather_icons.py: 452868dc18bea283a9272235765a6ba4f74b7e0233a31bea22e828c815187d79
@@ -18,4 +18,4 @@ files:
   assets/tests/test_render_report.py: 2025553908514b29b777e28d31ac6f9722bf338cfb050d9c34dece35dacc5d81
   assets/tests/test_weather_report.py: d92a9740c70a6baf844a0cac0de75224b7551408fd2096bc4b1db87f586d4cd9
   inputs/schema.json: a6caf81e87878db193fddf49c4998f3afeb1d7bf4ed0d20ec13c51141e3dc231
-  manifest.yaml: 2d678184cc4f8aff5ef4f60c819bc30a6b8318c2e57877cf1820805e8bcf9fc9
+  manifest.yaml: ea01934b309a34917d83eb4bfcaedaf3285a0541215035435a62496978ad297e

@@ -1,4 +1,4 @@
-# Weather
+# Create Weather Report
 
 Fetches current conditions and forecasts for a given location, using the
 free Open-Meteo API (no API key required). Reports back as plain chat
@@ -70,5 +70,5 @@ All output includes the required Open-Meteo attribution
 
 ## Source Repository
 
-Local repository only (no GitHub remote is used for this skill). Two
+https://github.com/HarrisonOfTheNorth/AISKILL-CREATE-WEATHER-REPORT — two
 branches: `main` (releases) and `working` (active development).

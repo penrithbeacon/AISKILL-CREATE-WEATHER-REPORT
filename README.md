@@ -1,6 +1,6 @@
-# AISKILL-WEATHER
+# AISKILL-CREATE-WEATHER-REPORT
 
-**Weather** — Fetches current conditions and forecasts for a given location
+**Create Weather Report** — Fetches current conditions and forecasts for a given location
 
 | | |
 |---|---|
@@ -51,10 +51,9 @@ Before using this skill, ensure the following are available in the AI agent's en
 
 ## Quick Start
 
-This repository is local-only — there is no GitHub remote in active use,
-so there are no Releases to download from. Point your AI agent at the
-packaged `.aiskill` file directly once it's built (see Development
-Workflow below), or run the scripts directly:
+Download the latest `.aiskill` file from the
+[Releases](https://github.com/HarrisonOfTheNorth/AISKILL-CREATE-WEATHER-REPORT/releases)
+page and point your AI agent at it, or run the scripts directly:
 
 ```bash
 python3 skill/assets/scripts/weather_report.py --location "Paris" --period today --format text
@@ -65,7 +64,7 @@ python3 skill/assets/scripts/weather_report.py --location "Paris" --period today
 ## Skill Archive Contents
 
 ```
-WEATHER-1.0.0.aiskill  (ZIP archive)
+CREATE-WEATHER-REPORT-1.0.0.aiskill  (ZIP archive)
 ├── manifest.yaml          # identity & metadata
 ├── SKILL.md               # AI entry point — execution instructions
 ├── README.md              # this file (skill-level)
@@ -84,9 +83,9 @@ WEATHER-1.0.0.aiskill  (ZIP archive)
 
 ## Development Workflow
 
-This repo is local-only (no GitHub push/release). It has two branches:
-`working` for active development, and `main` reserved for completed
-releases.
+Repository: https://github.com/HarrisonOfTheNorth/AISKILL-CREATE-WEATHER-REPORT.
+It has two branches: `working` for active development, and `main`
+reserved for completed releases.
 
 ```bash
 # 1. Develop on the working branch
@@ -101,10 +100,7 @@ git checkout working
 # 3. Run tests (must pass before packaging)
 .venv/bin/python3 -m pytest skill/assets/tests/ -v
 
-# 4. Package
-.venv/bin/python3 skill/assets/scripts/pack.py \
-  --skill-dir skill/ \
-  --dist-dir dist/
+# 4. Package skill/ into a dist/*.aiskill zip, regenerating checksums.yaml
 
 # 5. Bump version in skill/manifest.yaml, update skill/CHANGELOG.md
 
@@ -112,6 +108,10 @@ git checkout working
 git checkout main
 git merge working
 git tag v[NEW-VERSION]
+
+# 7. Push and publish a GitHub Release with the packaged .aiskill attached
+git push origin main working --tags
+gh release create v[NEW-VERSION] dist/CREATE-WEATHER-REPORT-[NEW-VERSION].aiskill
 ```
 
 ---

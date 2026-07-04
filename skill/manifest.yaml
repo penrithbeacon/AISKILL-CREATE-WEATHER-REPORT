@@ -1,5 +1,5 @@
-name: Weather
-id: com.penrithbeacon.aiskills.weather
+name: Create Weather Report
+id: com.penrithbeacon.aiskills.create-weather-report
 uuid: 15509f3b-568d-41d8-9e09-64055476bae3
 version: 1.0.0
 description: Fetches current conditions and forecasts for a given location
@@ -22,7 +22,7 @@ permissions:
     allowed_paths:
       - skill/assets/output/
 homepage: https://openaiskillpackage.com/
-repository: https://github.com/PenrithBeacon/AISKILL-WEATHER
+repository: https://github.com/HarrisonOfTheNorth/AISKILL-CREATE-WEATHER-REPORT
 tags: [weather, forecast, open-meteo]
 type: procedural
 changelog:

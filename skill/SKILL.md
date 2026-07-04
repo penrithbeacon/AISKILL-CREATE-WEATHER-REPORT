@@ -1,6 +1,6 @@
-# Weather
+# Create Weather Report
 
-**Skill:** `WEATHER-1.0.0.aiskill`
+**Skill:** `CREATE-WEATHER-REPORT-1.0.0.aiskill`
 **Type:** procedural
 **Homepage:** https://openaiskillpackage.com/
 
