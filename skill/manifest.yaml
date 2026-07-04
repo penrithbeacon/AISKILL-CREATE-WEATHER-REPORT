@@ -1,0 +1,22 @@
+name: Weather
+id: com.penrithbeacon.aiskills.weather
+uuid: 15509f3b-568d-41d8-9e09-64055476bae3
+version: 1.0.0
+description: Fetches current conditions and forecasts for a given location
+author: Anthony Harrison
+authorEmail: widgets@penrithbeacon.com
+entry: SKILL.md
+license: MIT
+minimum_runtime: "1.0.0"
+capabilities:
+  - filesystem.read
+  - filesystem.write
+  - process.exec
+homepage: https://openaiskillpackage.com/
+repository: https://github.com/PenrithBeacon/AISKILL-WEATHER
+tags: [weather]
+type: procedural
+changelog:
+  - version: 1.0.0
+    changes:
+      - Initial release

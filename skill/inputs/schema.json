@@ -1,0 +1,9 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Weather Inputs",
+  "description": "Fetches current conditions and forecasts for a given location",
+  "type": "object",
+  "required": [],
+  "properties": {
+  }
+}
